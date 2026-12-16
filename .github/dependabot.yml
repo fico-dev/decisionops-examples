@@ -1,0 +1,11 @@
+# Opens weekly PRs that update the pinned GitHub Actions (their commit SHAs).
+# The cooldown skips releases younger than 7 days, so a compromised release is
+# likely to be caught and yanked first.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
